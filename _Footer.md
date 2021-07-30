@@ -76,7 +76,6 @@ sentences that have numbers within the digit d that is what the d stands for
 	22. Instead of showing the contents I actually want this data saved into a database
 
 	23. If you are familiar with JDBC  - we are using a Postgresql database driver and we are giving it the properties 
-
 such as the driver which can be part of the source found in the pom file and you can see the dependency for postgresql in 
 the pom file
 

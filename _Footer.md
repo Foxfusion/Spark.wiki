@@ -27,59 +27,56 @@ that we  are going to use here is known as the data set with rows  - the dataset
 data set supports is called a Row and then use the DF as a variable Data Frame  variable to indicate that this is a data 
 frame 
 
-	8. Use CMD SHIFT O to bring in the imports and notice its bringing in from  org.apache.spark.sql.Row - make sure 
+8. Use CMD SHIFT O to bring in the imports and notice its bringing in from  org.apache.spark.sql.Row - make sure 
 you get the right import
 
-	9. What is a DataFrame which is identified by a data type - think of it as a database table  -its got Rows and  
+9. What is a DataFrame which is identified by a data type - think of it as a database table  -its got Rows and  
 Columns 
 
-	10. Use dataframe  - use df.show() this is going to display the contents of this data frame in the console
+10. Use dataframe  - use df.show() this is going to display the contents of this data frame in the console
 
-	11. Right click in the window scroll down to Run As Java Application  and you can see the results in the Terminal 
+11. Right click in the window scroll down to Run As Java Application  and you can see the results in the Terminal 
 Window
 
-	12. Now you can also display only sertain columns with the df.show() by using df.show(2) to only show 2 columns
+12. Now you can also display only sertain columns with the df.show() by using df.show(2) to only show 2 columns
 
-	13. Now we want to do another transformation - we want to see the comments that have numbers in them  - you can see 
+13. Now we want to do another transformation - we want to see the comments that have numbers in them  - you can see 
 in the txt file that there are numbers in the comment section - so we will perform another transformation 
 
-	14. You have to put a condition with a column name in this case the comment column and then we can call a function 
-called rlike - SQL has the like operator and databases support regex like and that it is used for regular expression - 
-RLIke here function basically is used to match against regular expressions - so I can put in quotes " "a regular expression 
-- So to match against sentences that have numbers in them I can use the two slashes with a d+ - this will only match 
+14. You have to put a condition with a column name in this case the comment column and then we can call a function 
+called rlike - SQL has the like operator and databases support regex like and that it is used for regular expression 
+RLIke here function basically is used to match against regular expressions - so I can put in quotes " "a regular expression  So to match against sentences that have numbers in them I can use the two slashes with a d+ - this will only match 
 sentences that have numbers within the digit d that is what the d stands for
 
-	15. To actually do the transformation  I need to reassign it to the df object 
+15. To actually do the transformation  I need to reassign it to the df object 
 
-		//Transformation
+Transformation
 
-		 df = df.withColumn("full_name", concat("last_name"), lit(""), df.col("first_name")));
+df = df.withColumn("full_name", concat("last_name"), lit(""), df.col("first_name")));
 		
-		//Transformation
-		 df = df.filter(df.col("comment").rlike("\\d+"));  
-		 df.show()
+/Transformation
+df = df.filter(df.col("comment").rlike("\\d+"));  
+df.show()
 
-	16. Re-run the file
+16. Re-run the file
 
-	17. You can also do a order by with .orderBy and specify the column that we want to order by
+17. You can also do a order by with .orderBy and specify the column that we want to order by a .orderBy(df.col("last_name").asc());  - you can use ascending or descending  order  
 
-		a. .orderBy(df.col("last_name").asc());  - you can use ascending or descending  order  
+18. Its good to split the lines in code
 
-	18. Its good to split the lines in code
+19. You combine the filter with the column
 
-	19. You combine the filter with the column
+20. We can create a new data frame that does not conflict with the old data frame 
 
-	20. We can create a new data frame that does not conflict with the old data frame 
+21. I want to save this data frame modified data frame into a database table 
 
-	21. I want to save this data frame modified data frame into a database table 
+22. Instead of showing the contents I actually want this data saved into a database
 
-	22. Instead of showing the contents I actually want this data saved into a database
-
-	23. If you are familiar with JDBC  - we are using a Postgresql database driver and we are giving it the properties 
+23. If you are familiar with JDBC  - we are using a Postgresql database driver and we are giving it the properties 
 such as the driver which can be part of the source found in the pom file and you can see the dependency for postgresql in 
 the pom file
 
-	24. To write to the database we have to use a dataframe to write to the database - SaveMode.overwrite  which allows 
+24. To write to the database we have to use a dataframe to write to the database - SaveMode.overwrite  which allows 
 us to rerun this application and keep writing into the table that we specify and the JDBC and specify the URL and paste it  
 specify the table we will call it project 1 and then prop 
 		

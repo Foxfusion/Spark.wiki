@@ -6,23 +6,23 @@ file and load it into a database
 For every spark application that you write the very first step is to connect with something called Spark Master Node- To 
 connect with a Master you first establish a session 
 
-	1. Create a Session - SparkSession spark = new SparkSession.Builder()
+1. Create a Session - SparkSession spark = new SparkSession.Builder()
 
-	2. Create a Name - .appName("CSV to DB")
+2. Create a Name - .appName("CSV to DB")
 
-	3. Specify the Master .master("local")
+3. Specify the Master .master("local")
 
-	4. The put get or Create statement - .getOrCreate();
+4. The put get or Create statement - .getOrCreate();
 
-	5. Add to get the data - to do this we can use a spark session and we could do read and then specify the format of 
+5. Add to get the data - to do this we can use a spark session and we could do read and then specify the format of 
 data that we want to read - this is a CSV data - Its important to note that other formats are also allowed such as JSON and 
 Parquet files , and XML. So the options here are endless and then we specify whether this file has a header or not. CSV 
 files could have header is true or false 
 
-	6. We have to specify the file location using the .load - in this case it is called name_and_comments.txt - 
+6. We have to specify the file location using the .load - in this case it is called name_and_comments.txt - 
 locating the file  in src/main/resources/name_and_comments.txt 
 
-	7. Its not enough to  read the file  - we need to save the file into some data structure - And the data structure 
+7. Its not enough to  read the file  - we need to save the file into some data structure - And the data structure 
 that we  are going to use here is known as the data set with rows  - the dataset in using angle brackets the type that this 
 data set supports is called a Row and then use the DF as a variable Data Frame  variable to indicate that this is a data 
 frame 

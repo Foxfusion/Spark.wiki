@@ -87,22 +87,22 @@ specify the table we will call it project 1 and then prop
 
 # Application.java
 
- package com.jobreadyprogrammer.spark;
+package com.jobreadyprogrammer.spark;
 
- import org.apache.spark.sql.SparkSession;
+import org.apache.spark.sql.SparkSession;
 
- public class Application {
+public class Application {
 
-	public static void main(String args[]) {
+        public static void main(String args[]) {
 	
-		 //Create Session
-		SparkSession spark = new SparkSession.Builder()
-				.appName("CSV to DB")
-				.master("local")
-				.getOrCreate();
+	 //Create Session
+	     SparkSession spark = new SparkSession.Builder()
+			    .appName("CSV to DB")
+			    .master("local")
+			    .getOrCreate();
 				
-		// get data
-		 Dataset<Row> df  = spark.read().format("csv")
+	// get data
+	      Dataset<Row> df  = spark.read().format("csv")
 			  .option("header", true)
 			  .load(("src/main/resources/name_and_comments.txt");
 			
@@ -111,17 +111,17 @@ specify the table we will call it project 1 and then prop
 		
 		//Transformation
 		 df = df.withColumn("full_name", 
-				concat("last_name"), lit(""), df.col("first_name")));
-				.filter(df.col("comment").rlike("\\d+"))
-				.orderBy(df.col("last_name").asc());  
+			        concat("last_name"), lit(""), df.col("first_name")));
+			        .filter(df.col("comment").rlike("\\d+"))
+			        .orderBy(df.col("last_name").asc());  
 		
 		//df.show()
 		
-		String dbConnectionUrl = "jdbc:postgresql://localhost/course_data";
+	        String dbConnectionUrl = "jdbc:postgresql://localhost/course_data";
 		Properties prop = new Properties();
-		 prop.setProperty("driver", org.postgresql.Driver");
-		 prop.setProperty("user", "postgreql");
-		 prop.setProperty("password", "password");
+		prop.setProperty("driver", org.postgresql.Driver");
+		prop.setProperty("user", "postgreql");
+		prop.setProperty("password", "password");
 		
 		
 		df.write()
